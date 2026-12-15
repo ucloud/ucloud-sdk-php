@@ -98,6 +98,8 @@ use UCloud\ULB\Apis\UpdateListenerAttributeRequest;
 use UCloud\ULB\Apis\UpdateListenerAttributeResponse;
 use UCloud\ULB\Apis\UpdateLoadBalancerAttributeRequest;
 use UCloud\ULB\Apis\UpdateLoadBalancerAttributeResponse;
+use UCloud\ULB\Apis\UpdateLoadBalancerIPVersionRequest;
+use UCloud\ULB\Apis\UpdateLoadBalancerIPVersionResponse;
 use UCloud\ULB\Apis\UpdatePolicyRequest;
 use UCloud\ULB\Apis\UpdatePolicyResponse;
 use UCloud\ULB\Apis\UpdateRuleAttributeRequest;
@@ -978,13 +980,54 @@ class ULBClient extends Client
      *                     "RuleId" => (string) 转发规则的ID
      *                     "RuleConditions" => (array<object>) 转发规则匹配条件。具体结构详见 RuleCondition[
      *                         [
-     *                             "Type" => (string) 匹配条件类型。限定枚举值：Host，Path
+     *                             "Type" => (string) 匹配条件类型。限定枚举值：Host，Path，HostV2,PathV2,Header,QueryString,Method,Cookie,SourceIp
      *                             "HostConfig" => (object) 域名相关配置。Type为Host时必填。具体结构详见 HostConfigSet[
      *                                 "Values" => (array<string>) 取值。暂时只支持数组长度为1； 取值需符合相关匹配方式的条件
      *                                 "MatchMode" => (string) 匹配方式。限定枚举值：Regular-正则，Wildcard-泛域名； 默认值：Regular
      *                             ]
      *                             "PathConfig" => (object) 路径相关配置。Type为Path时必填。具体结构详见 PathConfigSet[
      *                                 "Values" => (array<string>) 取值。暂时只支持数组长度为1； 取值需符合相关匹配方式的条件
+     *                             ]
+     *                             "HostConfigV2" => (object) 域名相关配置。Type为HostV2时必填。具体结构详见 HostConfigV2[
+     *                                 "Values" => (array<object>) [
+     *                                     [
+     *                                         "Value" => (string)
+     *                                         "ValueMatchMode" => (string) 仅支持Regular/Wildcard
+     *                                     ]
+     *                                 ]
+     *                             ]
+     *                             "PathConfigV2" => (object) 路径相关配置。Type为PathV2时必填。具体结构详见 PathConfigV2[
+     *                                 "Values" => (array<string>)
+     *                             ]
+     *                             "CookieConfig" => (object) cookie相关配置。Type为Cookie时必填。具体结构详见 CookieConfig[
+     *                                 "Values" => (array<object>) [
+     *                                     [
+     *                                         "Key" => (string)
+     *                                         "Value" => (string)
+     *                                     ]
+     *                                 ]
+     *                             ]
+     *                             "HeaderConfig" => (object) header相关配置。Type为Header时必填。具体结构详见 HeaderConfig[
+     *                                 "Values" => (array<object>) [
+     *                                     [
+     *                                         "Key" => (string)
+     *                                         "Value" => (string)
+     *                                     ]
+     *                                 ]
+     *                             ]
+     *                             "MethodConfig" => (object) Method相关配置。Type为Method时必填。具体结构详见 MethodConfig[
+     *                                 "Values" => (array<string>)
+     *                             ]
+     *                             "QueryStringConfig" => (object) QueryString相关配置。Type为QueryString时必填。具体结构详见 QueryStringConfig[
+     *                                 "Values" => (array<object>) [
+     *                                     [
+     *                                         "Key" => (string)
+     *                                         "Value" => (string)
+     *                                     ]
+     *                                 ]
+     *                             ]
+     *                             "SourceIpConfig" => (object) SourceIp相关配置。Type为SourceIp时必填。具体结构详见 SourceIpConfig[
+     *                                 "Values" => (array<string>)
      *                             ]
      *                         ]
      *                     ]
@@ -1030,6 +1073,37 @@ class ULBClient extends Client
      *                     ]
      *                     "IsDefault" => (boolean) 是否为默认转发规则
      *                     "Pass" => (boolean) 当转发的服务节点为空时，规则是否忽略
+     *                     "Direction" => (string) 转发规则方向
+     *                     "Order" => (integer) 转发规则优先级
+     *                     "RuleRespConditions" => (array<object>) 响应方向转发规则条件[
+     *                         [
+     *                             "Type" => (string) 匹配条件类型。限定枚举值：RespHeader,RespCode
+     *                             "RespHeaderConfig" => (object) 响应头相关配置。Type为RespHeader时必填。具体结构详见 RespHeaderConfig[
+     *                                 "Values" => (array<object>) [
+     *                                     [
+     *                                         "Key" => (string)
+     *                                         "Value" => (string)
+     *                                     ]
+     *                                 ]
+     *                             ]
+     *                             "RespCodeConfig" => (object) 响应码相关配置。Type为RespCode时必填。具体结构详见 RespCodeConfig[
+     *                                 "Values" => (array<string>)
+     *                             ]
+     *                         ]
+     *                     ]
+     *                     "RuleRespActions" => (array<object>) 响应方向转发规则动作[
+     *                         [
+     *                             "Type" => (string) 动作类型。限定枚举值：InsertRespHeader,RemoveRespHeader
+     *                             "InsertRespHeaderConfig" => (object) 插入响应头相关配置。Type为InsertRespHeader时必填。具体结构详见 InsertHeaderConfig[
+     *                                 "Key" => (string) 插入的 header 字段名称，长度为 1~40 个字符，支持大小写字母 a~z、数字、下划线（_）和短划线（-）。头字段名称不能重复用于InsertHeader中。header 字段不能使用以下(此处判断大小写不敏感)x-real-ip、x-forwarded-for、x-forwarded-proto、x-forwarded-srcport、ucloud-alb-trace、connection、upgrade、content-length、transfer-encoding、keep-alive、te、host、cookie、remoteip、authority
+     *                                 "Value" => (string) 插入的 header 字段内容。ValueType 取值为 SystemDefined 时取值如下：ClientSrcPort：客户端端口。ClientSrcIp：客户端 IP 地址。Protocol：客户端请求的协议（HTTP 或 HTTPS)。RuleID：客户端请求命中的转发规则ID。ALBID：ALB ID。ALBPort：ALB 端口。ValueType 取值为 UserDefined 时：可以自定义头字段内容，限制长度为 1~128 个字符，只支持 ASCII 码值ch >= 32 && ch < 127范围内、不包括 $ 的可打印字符。ValueType 取值为 ReferenceHeader 时：可以引用请求头字段中的某一个字段，限制长度限制为 1~128 个字符，支持小写字母 a~z、数字、短划线（-）和下划线（_）。
+     *                                 "ValueType" => (string) 头字段内容类型。取值：UserDefined：用户指定。ReferenceHeader：引用用户请求头中的某一个字段。SystemDefined：系统定义。
+     *                             ]
+     *                             "RemoveRespHeaderConfig" => (object) 移除响应头相关配置。Type为RemoveRespHeader时必填。具体结构详见 RemoveRespHeaderConfig[
+     *                                 "Key" => (string)
+     *                             ]
+     *                         ]
+     *                     ]
      *                 ]
      *             ]
      *             "State" => (string) listener健康状态。限定枚举值：Healthy -> 健康，Unhealthy -> 不健康，PartialHealth -> 部分健康，None -> 无节点状态
@@ -1100,6 +1174,15 @@ class ULBClient extends Client
      *                 "Enabled" => (boolean) （应用型专用）是否开启访问日志记录功能
      *                 "US3BucketName" => (string) （应用型专用）用于存储访问日志的bucket
      *                 "US3TokenId" => (string) （应用型专用）上传访问日志到bucket所需的token
+     *                 "Destination" => (string) （应用型专用）上传访问日志的目标；us3,elasticsearch,logstash,kafka,uls
+     *                 "EnableCustomLog" => (boolean) （应用型专用）是否开启自定义日志功能
+     *                 "Params" => (array<string>) （应用型专用）日志参数列表
+     *                 "ContentType" => (string) （应用型专用）日志内容格式，space,json;
+     *                 "EnableAggregate" => (boolean) （应用型专用）是否开启日志聚合功能
+     *                 "Frequency" => (integer) （应用型专用）日志聚合频率
+     *                 "DestinationAddrs" => (string) （应用型专用）日志上传目标地址；仅对elasticsearch,logstash,kafka生效，最多支持五个
+     *                 "Topic" => (string) （应用型专用）kafka topic；仅对kafka生效
+     *                 "ULSTopic" => (string) （应用型专用）uls topic；仅对上传目标为uls生效
      *             ]
      *             "ChargeType" => (string) 付费模式
      *             "PurchaseValue" => (integer) 有效期（计费）。格式为Unix Timestamp
@@ -1164,13 +1247,54 @@ class ULBClient extends Client
      *                             "RuleId" => (string) 转发规则的ID
      *                             "RuleConditions" => (array<object>) 转发规则匹配条件。具体结构详见 RuleCondition[
      *                                 [
-     *                                     "Type" => (string) 匹配条件类型。限定枚举值：Host，Path
+     *                                     "Type" => (string) 匹配条件类型。限定枚举值：Host，Path，HostV2,PathV2,Header,QueryString,Method,Cookie,SourceIp
      *                                     "HostConfig" => (object) 域名相关配置。Type为Host时必填。具体结构详见 HostConfigSet[
      *                                         "Values" => (array<string>) 取值。暂时只支持数组长度为1； 取值需符合相关匹配方式的条件
      *                                         "MatchMode" => (string) 匹配方式。限定枚举值：Regular-正则，Wildcard-泛域名； 默认值：Regular
      *                                     ]
      *                                     "PathConfig" => (object) 路径相关配置。Type为Path时必填。具体结构详见 PathConfigSet[
      *                                         "Values" => (array<string>) 取值。暂时只支持数组长度为1； 取值需符合相关匹配方式的条件
+     *                                     ]
+     *                                     "HostConfigV2" => (object) 域名相关配置。Type为HostV2时必填。具体结构详见 HostConfigV2[
+     *                                         "Values" => (array<object>) [
+     *                                             [
+     *                                                 "Value" => (string)
+     *                                                 "ValueMatchMode" => (string) 仅支持Regular/Wildcard
+     *                                             ]
+     *                                         ]
+     *                                     ]
+     *                                     "PathConfigV2" => (object) 路径相关配置。Type为PathV2时必填。具体结构详见 PathConfigV2[
+     *                                         "Values" => (array<string>)
+     *                                     ]
+     *                                     "CookieConfig" => (object) cookie相关配置。Type为Cookie时必填。具体结构详见 CookieConfig[
+     *                                         "Values" => (array<object>) [
+     *                                             [
+     *                                                 "Key" => (string)
+     *                                                 "Value" => (string)
+     *                                             ]
+     *                                         ]
+     *                                     ]
+     *                                     "HeaderConfig" => (object) header相关配置。Type为Header时必填。具体结构详见 HeaderConfig[
+     *                                         "Values" => (array<object>) [
+     *                                             [
+     *                                                 "Key" => (string)
+     *                                                 "Value" => (string)
+     *                                             ]
+     *                                         ]
+     *                                     ]
+     *                                     "MethodConfig" => (object) Method相关配置。Type为Method时必填。具体结构详见 MethodConfig[
+     *                                         "Values" => (array<string>)
+     *                                     ]
+     *                                     "QueryStringConfig" => (object) QueryString相关配置。Type为QueryString时必填。具体结构详见 QueryStringConfig[
+     *                                         "Values" => (array<object>) [
+     *                                             [
+     *                                                 "Key" => (string)
+     *                                                 "Value" => (string)
+     *                                             ]
+     *                                         ]
+     *                                     ]
+     *                                     "SourceIpConfig" => (object) SourceIp相关配置。Type为SourceIp时必填。具体结构详见 SourceIpConfig[
+     *                                         "Values" => (array<string>)
      *                                     ]
      *                                 ]
      *                             ]
@@ -1216,6 +1340,37 @@ class ULBClient extends Client
      *                             ]
      *                             "IsDefault" => (boolean) 是否为默认转发规则
      *                             "Pass" => (boolean) 当转发的服务节点为空时，规则是否忽略
+     *                             "Direction" => (string) 转发规则方向
+     *                             "Order" => (integer) 转发规则优先级
+     *                             "RuleRespConditions" => (array<object>) 响应方向转发规则条件[
+     *                                 [
+     *                                     "Type" => (string) 匹配条件类型。限定枚举值：RespHeader,RespCode
+     *                                     "RespHeaderConfig" => (object) 响应头相关配置。Type为RespHeader时必填。具体结构详见 RespHeaderConfig[
+     *                                         "Values" => (array<object>) [
+     *                                             [
+     *                                                 "Key" => (string)
+     *                                                 "Value" => (string)
+     *                                             ]
+     *                                         ]
+     *                                     ]
+     *                                     "RespCodeConfig" => (object) 响应码相关配置。Type为RespCode时必填。具体结构详见 RespCodeConfig[
+     *                                         "Values" => (array<string>)
+     *                                     ]
+     *                                 ]
+     *                             ]
+     *                             "RuleRespActions" => (array<object>) 响应方向转发规则动作[
+     *                                 [
+     *                                     "Type" => (string) 动作类型。限定枚举值：InsertRespHeader,RemoveRespHeader
+     *                                     "InsertRespHeaderConfig" => (object) 插入响应头相关配置。Type为InsertRespHeader时必填。具体结构详见 InsertHeaderConfig[
+     *                                         "Key" => (string) 插入的 header 字段名称，长度为 1~40 个字符，支持大小写字母 a~z、数字、下划线（_）和短划线（-）。头字段名称不能重复用于InsertHeader中。header 字段不能使用以下(此处判断大小写不敏感)x-real-ip、x-forwarded-for、x-forwarded-proto、x-forwarded-srcport、ucloud-alb-trace、connection、upgrade、content-length、transfer-encoding、keep-alive、te、host、cookie、remoteip、authority
+     *                                         "Value" => (string) 插入的 header 字段内容。ValueType 取值为 SystemDefined 时取值如下：ClientSrcPort：客户端端口。ClientSrcIp：客户端 IP 地址。Protocol：客户端请求的协议（HTTP 或 HTTPS)。RuleID：客户端请求命中的转发规则ID。ALBID：ALB ID。ALBPort：ALB 端口。ValueType 取值为 UserDefined 时：可以自定义头字段内容，限制长度为 1~128 个字符，只支持 ASCII 码值ch >= 32 && ch < 127范围内、不包括 $ 的可打印字符。ValueType 取值为 ReferenceHeader 时：可以引用请求头字段中的某一个字段，限制长度限制为 1~128 个字符，支持小写字母 a~z、数字、短划线（-）和下划线（_）。
+     *                                         "ValueType" => (string) 头字段内容类型。取值：UserDefined：用户指定。ReferenceHeader：引用用户请求头中的某一个字段。SystemDefined：系统定义。
+     *                                     ]
+     *                                     "RemoveRespHeaderConfig" => (object) 移除响应头相关配置。Type为RemoveRespHeader时必填。具体结构详见 RemoveRespHeaderConfig[
+     *                                         "Key" => (string)
+     *                                     ]
+     *                                 ]
+     *                             ]
      *                         ]
      *                     ]
      *                     "State" => (string) listener健康状态。限定枚举值：Healthy -> 健康，Unhealthy -> 不健康，PartialHealth -> 部分健康，None -> 无节点状态
@@ -1232,6 +1387,8 @@ class ULBClient extends Client
      *                     "Priority" => (integer) 优先级
      *                 ]
      *             ]
+     *             "ALBVersion" => (string) ALB版本
+     *             "RuleVersion" => (string) ALB转发规则版本;1.0/2.0
      *         ]
      *     ]
      * ]
@@ -1268,13 +1425,54 @@ class ULBClient extends Client
      *             "RuleId" => (string) 转发规则的ID
      *             "RuleConditions" => (array<object>) 转发规则匹配条件。具体结构详见 RuleCondition[
      *                 [
-     *                     "Type" => (string) 匹配条件类型。限定枚举值：Host，Path
+     *                     "Type" => (string) 匹配条件类型。限定枚举值：Host，Path，HostV2,PathV2,Header,QueryString,Method,Cookie,SourceIp
      *                     "HostConfig" => (object) 域名相关配置。Type为Host时必填。具体结构详见 HostConfigSet[
      *                         "Values" => (array<string>) 取值。暂时只支持数组长度为1； 取值需符合相关匹配方式的条件
      *                         "MatchMode" => (string) 匹配方式。限定枚举值：Regular-正则，Wildcard-泛域名； 默认值：Regular
      *                     ]
      *                     "PathConfig" => (object) 路径相关配置。Type为Path时必填。具体结构详见 PathConfigSet[
      *                         "Values" => (array<string>) 取值。暂时只支持数组长度为1； 取值需符合相关匹配方式的条件
+     *                     ]
+     *                     "HostConfigV2" => (object) 域名相关配置。Type为HostV2时必填。具体结构详见 HostConfigV2[
+     *                         "Values" => (array<object>) [
+     *                             [
+     *                                 "Value" => (string)
+     *                                 "ValueMatchMode" => (string) 仅支持Regular/Wildcard
+     *                             ]
+     *                         ]
+     *                     ]
+     *                     "PathConfigV2" => (object) 路径相关配置。Type为PathV2时必填。具体结构详见 PathConfigV2[
+     *                         "Values" => (array<string>)
+     *                     ]
+     *                     "CookieConfig" => (object) cookie相关配置。Type为Cookie时必填。具体结构详见 CookieConfig[
+     *                         "Values" => (array<object>) [
+     *                             [
+     *                                 "Key" => (string)
+     *                                 "Value" => (string)
+     *                             ]
+     *                         ]
+     *                     ]
+     *                     "HeaderConfig" => (object) header相关配置。Type为Header时必填。具体结构详见 HeaderConfig[
+     *                         "Values" => (array<object>) [
+     *                             [
+     *                                 "Key" => (string)
+     *                                 "Value" => (string)
+     *                             ]
+     *                         ]
+     *                     ]
+     *                     "MethodConfig" => (object) Method相关配置。Type为Method时必填。具体结构详见 MethodConfig[
+     *                         "Values" => (array<string>)
+     *                     ]
+     *                     "QueryStringConfig" => (object) QueryString相关配置。Type为QueryString时必填。具体结构详见 QueryStringConfig[
+     *                         "Values" => (array<object>) [
+     *                             [
+     *                                 "Key" => (string)
+     *                                 "Value" => (string)
+     *                             ]
+     *                         ]
+     *                     ]
+     *                     "SourceIpConfig" => (object) SourceIp相关配置。Type为SourceIp时必填。具体结构详见 SourceIpConfig[
+     *                         "Values" => (array<string>)
      *                     ]
      *                 ]
      *             ]
@@ -1320,6 +1518,37 @@ class ULBClient extends Client
      *             ]
      *             "IsDefault" => (boolean) 是否为默认转发规则
      *             "Pass" => (boolean) 当转发的服务节点为空时，规则是否忽略
+     *             "Direction" => (string) 转发规则方向
+     *             "Order" => (integer) 转发规则优先级
+     *             "RuleRespConditions" => (array<object>) 响应方向转发规则条件[
+     *                 [
+     *                     "Type" => (string) 匹配条件类型。限定枚举值：RespHeader,RespCode
+     *                     "RespHeaderConfig" => (object) 响应头相关配置。Type为RespHeader时必填。具体结构详见 RespHeaderConfig[
+     *                         "Values" => (array<object>) [
+     *                             [
+     *                                 "Key" => (string)
+     *                                 "Value" => (string)
+     *                             ]
+     *                         ]
+     *                     ]
+     *                     "RespCodeConfig" => (object) 响应码相关配置。Type为RespCode时必填。具体结构详见 RespCodeConfig[
+     *                         "Values" => (array<string>)
+     *                     ]
+     *                 ]
+     *             ]
+     *             "RuleRespActions" => (array<object>) 响应方向转发规则动作[
+     *                 [
+     *                     "Type" => (string) 动作类型。限定枚举值：InsertRespHeader,RemoveRespHeader
+     *                     "InsertRespHeaderConfig" => (object) 插入响应头相关配置。Type为InsertRespHeader时必填。具体结构详见 InsertHeaderConfig[
+     *                         "Key" => (string) 插入的 header 字段名称，长度为 1~40 个字符，支持大小写字母 a~z、数字、下划线（_）和短划线（-）。头字段名称不能重复用于InsertHeader中。header 字段不能使用以下(此处判断大小写不敏感)x-real-ip、x-forwarded-for、x-forwarded-proto、x-forwarded-srcport、ucloud-alb-trace、connection、upgrade、content-length、transfer-encoding、keep-alive、te、host、cookie、remoteip、authority
+     *                         "Value" => (string) 插入的 header 字段内容。ValueType 取值为 SystemDefined 时取值如下：ClientSrcPort：客户端端口。ClientSrcIp：客户端 IP 地址。Protocol：客户端请求的协议（HTTP 或 HTTPS)。RuleID：客户端请求命中的转发规则ID。ALBID：ALB ID。ALBPort：ALB 端口。ValueType 取值为 UserDefined 时：可以自定义头字段内容，限制长度为 1~128 个字符，只支持 ASCII 码值ch >= 32 && ch < 127范围内、不包括 $ 的可打印字符。ValueType 取值为 ReferenceHeader 时：可以引用请求头字段中的某一个字段，限制长度限制为 1~128 个字符，支持小写字母 a~z、数字、短划线（-）和下划线（_）。
+     *                         "ValueType" => (string) 头字段内容类型。取值：UserDefined：用户指定。ReferenceHeader：引用用户请求头中的某一个字段。SystemDefined：系统定义。
+     *                     ]
+     *                     "RemoveRespHeaderConfig" => (object) 移除响应头相关配置。Type为RemoveRespHeader时必填。具体结构详见 RemoveRespHeaderConfig[
+     *                         "Key" => (string)
+     *                     ]
+     *                 ]
+     *             ]
      *         ]
      *     ]
      * ]
@@ -2228,6 +2457,35 @@ class ULBClient extends Client
     {
         $resp = $this->invoke($request);
         return new UpdateLoadBalancerAttributeResponse($resp->toArray(), $resp->getRequestId());
+    }
+
+    /**
+     * UpdateLoadBalancerIPVersion - 更新alb的ip协议版本
+     *
+     * See also: https://docs.ucloud.cn/api/ulb-api/update_load_balancer_ip_version
+     *
+     * Arguments:
+     *
+     * $args = [
+     *     "Region" => (string) 地域。 参见 [地域和可用区列表](https://docs.ucloud.cn/api/summary/regionlist)
+     *     "Zone" => (string) 可用区。参见 [可用区列表](https://docs.ucloud.cn/api/summary/regionlist)
+     *     "ProjectId" => (string) 项目ID。不填写为默认项目，子帐号必须填写。 请参考[GetProjectList接口](https://docs.ucloud.cn/api/summary/get_project_list)
+     *     "LoadBalancerId" => (string) 负载均衡实例的ID
+     *     "IPVersion" => (string) 负载均衡支持的ip协议类型；限定枚举值："IPv4" / "IPv6"/"DualStack"
+     * ]
+     *
+     * Outputs:
+     *
+     * $outputs = [
+     * ]
+     *
+     * @return UpdateLoadBalancerIPVersionResponse
+     * @throws UCloudException
+     */
+    public function updateLoadBalancerIPVersion(UpdateLoadBalancerIPVersionRequest $request = null)
+    {
+        $resp = $this->invoke($request);
+        return new UpdateLoadBalancerIPVersionResponse($resp->toArray(), $resp->getRequestId());
     }
 
     /**

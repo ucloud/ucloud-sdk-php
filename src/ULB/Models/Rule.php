@@ -145,4 +145,108 @@ class Rule extends Response
     {
         $this->set("Pass", $pass);
     }
+
+    /**
+     * Direction: 转发规则方向
+     *
+     * @return string|null
+     */
+    public function getDirection()
+    {
+        return $this->get("Direction");
+    }
+
+    /**
+     * Direction: 转发规则方向
+     *
+     * @param string $direction
+     */
+    public function setDirection($direction)
+    {
+        $this->set("Direction", $direction);
+    }
+
+    /**
+     * Order: 转发规则优先级
+     *
+     * @return integer|null
+     */
+    public function getOrder()
+    {
+        return $this->get("Order");
+    }
+
+    /**
+     * Order: 转发规则优先级
+     *
+     * @param int $order
+     */
+    public function setOrder($order)
+    {
+        $this->set("Order", $order);
+    }
+
+    /**
+     * RuleRespConditions: 响应方向转发规则条件
+     *
+     * @return RespRuleCondition[]|null
+     */
+    public function getRuleRespConditions()
+    {
+        $items = $this->get("RuleRespConditions");
+        if ($items == null) {
+            return [];
+        }
+        $result = [];
+        foreach ($items as $i => $item) {
+            array_push($result, new RespRuleCondition($item));
+        }
+        return $result;
+    }
+
+    /**
+     * RuleRespConditions: 响应方向转发规则条件
+     *
+     * @param RespRuleCondition[] $ruleRespConditions
+     */
+    public function setRuleRespConditions(array $ruleRespConditions)
+    {
+        $result = [];
+        foreach ($ruleRespConditions as $i => $item) {
+            array_push($result, $item->getAll());
+        }
+        return $result;
+    }
+
+    /**
+     * RuleRespActions: 响应方向转发规则动作
+     *
+     * @return RespRuleAction[]|null
+     */
+    public function getRuleRespActions()
+    {
+        $items = $this->get("RuleRespActions");
+        if ($items == null) {
+            return [];
+        }
+        $result = [];
+        foreach ($items as $i => $item) {
+            array_push($result, new RespRuleAction($item));
+        }
+        return $result;
+    }
+
+    /**
+     * RuleRespActions: 响应方向转发规则动作
+     *
+     * @param RespRuleAction[] $ruleRespActions
+     */
+    public function setRuleRespActions(array $ruleRespActions)
+    {
+        $result = [];
+        foreach ($ruleRespActions as $i => $item) {
+            array_push($result, $item->getAll());
+        }
+        return $result;
+    }
 }
