@@ -437,4 +437,44 @@ class LoadBalancer extends Response
         }
         return $result;
     }
+
+    /**
+     * ALBVersion: ALB版本
+     *
+     * @return string|null
+     */
+    public function getALBVersion()
+    {
+        return $this->get("ALBVersion");
+    }
+
+    /**
+     * ALBVersion: ALB版本
+     *
+     * @param string $albVersion
+     */
+    public function setALBVersion($albVersion)
+    {
+        $this->set("ALBVersion", $albVersion);
+    }
+
+    /**
+     * RuleVersion: ALB转发规则版本;1.0/2.0
+     *
+     * @return string|null
+     */
+    public function getRuleVersion()
+    {
+        return $this->get("RuleVersion");
+    }
+
+    /**
+     * RuleVersion: ALB转发规则版本;1.0/2.0
+     *
+     * @param string $ruleVersion
+     */
+    public function setRuleVersion($ruleVersion)
+    {
+        $this->set("RuleVersion", $ruleVersion);
+    }
 }

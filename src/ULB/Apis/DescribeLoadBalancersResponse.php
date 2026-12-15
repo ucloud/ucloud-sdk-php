@@ -30,6 +30,17 @@ use UCloud\ULB\Models\Rule;
 use UCloud\ULB\Models\RuleCondition;
 use UCloud\ULB\Models\HostConfigSet;
 use UCloud\ULB\Models\PathConfigSet;
+use UCloud\ULB\Models\HostConfigV2;
+use UCloud\ULB\Models\HostUnit;
+use UCloud\ULB\Models\PathConfigV2;
+use UCloud\ULB\Models\CookieConfig;
+use UCloud\ULB\Models\CookieUnit;
+use UCloud\ULB\Models\HeaderConfig;
+use UCloud\ULB\Models\HeaderUnit;
+use UCloud\ULB\Models\MethodConfig;
+use UCloud\ULB\Models\QueryStringConfig;
+use UCloud\ULB\Models\QueryUnit;
+use UCloud\ULB\Models\SourceIpConfig;
 use UCloud\ULB\Models\RuleAction;
 use UCloud\ULB\Models\ForwardConfigSet;
 use UCloud\ULB\Models\ForwardTargetSet;
@@ -39,6 +50,10 @@ use UCloud\ULB\Models\CorsConfigSet;
 use UCloud\ULB\Models\RemoveHeaderConfigSet;
 use UCloud\ULB\Models\ProxyBufferingConfig;
 use UCloud\ULB\Models\BackendConnectionConfig;
+use UCloud\ULB\Models\RespRuleCondition;
+use UCloud\ULB\Models\RespCodeConfig;
+use UCloud\ULB\Models\RespRuleAction;
+use UCloud\ULB\Models\RemoveRespHeaderConfig;
 use UCloud\ULB\Models\SecGroupInfo;
 
 class DescribeLoadBalancersResponse extends Response
