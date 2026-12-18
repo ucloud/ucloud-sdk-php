@@ -43,7 +43,7 @@ class CheckUHostResourceCapacityResponse extends Response
     }
 
     /**
-     * RdmaClusterIds: 随机的资源对应的RdmaClusterId数组，若资源不足则为空，只有快杰系列机型，以及A800才可能有此字段
+     * RdmaClusterIds: 随机的资源对应的RdmaClusterId数组，若资源不足则为空，只有快杰系列机型，以及A系列才可能有此字段
      *
      * @return string[]|null
      */
@@ -53,7 +53,7 @@ class CheckUHostResourceCapacityResponse extends Response
     }
 
     /**
-     * RdmaClusterIds: 随机的资源对应的RdmaClusterId数组，若资源不足则为空，只有快杰系列机型，以及A800才可能有此字段
+     * RdmaClusterIds: 随机的资源对应的RdmaClusterId数组，若资源不足则为空，只有快杰系列机型，以及A系列才可能有此字段
      *
      * @param string[] $rdmaClusterIds
      */

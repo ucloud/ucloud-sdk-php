@@ -154,7 +154,7 @@ class UHostClient extends Client
      *
      * $outputs = [
      *     "ResourceEnough" => (boolean) 资源是否充足
-     *     "RdmaClusterIds" => (array<string>) 随机的资源对应的RdmaClusterId数组，若资源不足则为空，只有快杰系列机型，以及A800才可能有此字段
+     *     "RdmaClusterIds" => (array<string>) 随机的资源对应的RdmaClusterId数组，若资源不足则为空，只有快杰系列机型，以及A系列才可能有此字段
      * ]
      *
      * @return CheckUHostResourceCapacityResponse
@@ -1183,7 +1183,7 @@ class UHostClient extends Client
      *     "NetCapability" => (string) 网络增强。枚举值：Normal，不开启; Super，开启网络增强1.0。 默认值为Normal。
      *     "UHostType" => (string) 【待废弃】云主机机型（V1版本概念）。参考[[api:uhost-api:uhost_type|云主机机型说明]]。
      *     "MachineType" => (string) 云主机机型（V2版本概念）。枚举值["N", "C", "G", "O", "OS", "OPRO", "OMAX", "O.BM", "O.EPC"]。参考[[api:uhost-api:uhost_type|云主机机型说明]]。
-     *     "GpuType" => (string) GPU类型，枚举值["K80", "P40", "V100", "T4","T4A", "T4S","2080Ti","2080Ti-4C","1080Ti", "T4/4", "MI100", "V100S",2080","2080TiS","2080TiPro","3090","4090","4090Pro","A100","A800"]
+     *     "GpuType" => (string) GPU类型，枚举值["K80", "P40", "V100", "T4","T4A", "T4S","2080Ti","2080Ti-4C","1080Ti", "T4/4", "MI100", "V100S",2080","2080TiS","2080TiPro","3090","4090","4090Pro"]
      *     "Quantity" => (integer) 购买时长。默认: 1。按小时购买(Dynamic)时无需此参数。 月付时，此参数传0，代表了购买至月末。
      *     "CpuPlatform" => (string) 取值"Intel" "Amd"，默认值“Intel”
      *     "Volumes" => (array<object>)
