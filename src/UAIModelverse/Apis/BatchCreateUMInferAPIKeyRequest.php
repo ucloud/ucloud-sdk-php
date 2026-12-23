@@ -571,4 +571,44 @@ class BatchCreateUMInferAPIKeyRequest extends Request
     {
         $this->set("QuotaAlertPhoneVerificationToken", $quotaAlertPhoneVerificationToken);
     }
+
+    /**
+     * QuotaAlertEmails: 统一告警邮箱列表，最多 3 个;string[]
+     *
+     * @return string|null
+     */
+    public function getQuotaAlertEmails()
+    {
+        return $this->get("QuotaAlertEmails");
+    }
+
+    /**
+     * QuotaAlertEmails: 统一告警邮箱列表，最多 3 个;string[]
+     *
+     * @param string $quotaAlertEmails
+     */
+    public function setQuotaAlertEmails($quotaAlertEmails)
+    {
+        $this->set("QuotaAlertEmails", $quotaAlertEmails);
+    }
+
+    /**
+     * PerKeyQuotas: 逐 key 覆盖配置。若提供，len(PerKeyQuotas) 必须等于 Count，否则 400,PerKeyQuotaConfig[]
+     *
+     * @return string|null
+     */
+    public function getPerKeyQuotas()
+    {
+        return $this->get("PerKeyQuotas");
+    }
+
+    /**
+     * PerKeyQuotas: 逐 key 覆盖配置。若提供，len(PerKeyQuotas) 必须等于 Count，否则 400,PerKeyQuotaConfig[]
+     *
+     * @param string $perKeyQuotas
+     */
+    public function setPerKeyQuotas($perKeyQuotas)
+    {
+        $this->set("PerKeyQuotas", $perKeyQuotas);
+    }
 }

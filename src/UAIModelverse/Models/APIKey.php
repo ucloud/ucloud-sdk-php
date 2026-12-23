@@ -63,6 +63,66 @@ class APIKey extends Response
     }
 
     /**
+     * QuotaAlertEmail: 绑定的告警邮箱
+     *
+     * @return string|null
+     */
+    public function getQuotaAlertEmail()
+    {
+        return $this->get("QuotaAlertEmail");
+    }
+
+    /**
+     * QuotaAlertEmail: 绑定的告警邮箱
+     *
+     * @param string $quotaAlertEmail
+     */
+    public function setQuotaAlertEmail($quotaAlertEmail)
+    {
+        $this->set("QuotaAlertEmail", $quotaAlertEmail);
+    }
+
+    /**
+     * QuotaAlertEmailStatus: 绑定的告警邮箱逐邮箱确认状态，格式 [email:status,...]（无引号，逗号分隔，非严格 JSON），status ∈ {pending, confirmed}。空字符串 = 未配置告警邮箱。邮箱统一小写存储
+     *
+     * @return string[]|null
+     */
+    public function getQuotaAlertEmailStatus()
+    {
+        return $this->get("QuotaAlertEmailStatus");
+    }
+
+    /**
+     * QuotaAlertEmailStatus: 绑定的告警邮箱逐邮箱确认状态，格式 [email:status,...]（无引号，逗号分隔，非严格 JSON），status ∈ {pending, confirmed}。空字符串 = 未配置告警邮箱。邮箱统一小写存储
+     *
+     * @param string[] $quotaAlertEmailStatus
+     */
+    public function setQuotaAlertEmailStatus(array $quotaAlertEmailStatus)
+    {
+        $this->set("QuotaAlertEmailStatus", $quotaAlertEmailStatus);
+    }
+
+    /**
+     * QuotaAlertBindStatus: 服务端算好的绑定三态none; confirmed; partial; pending;
+     *
+     * @return string|null
+     */
+    public function getQuotaAlertBindStatus()
+    {
+        return $this->get("QuotaAlertBindStatus");
+    }
+
+    /**
+     * QuotaAlertBindStatus: 服务端算好的绑定三态none; confirmed; partial; pending;
+     *
+     * @param string $quotaAlertBindStatus
+     */
+    public function setQuotaAlertBindStatus($quotaAlertBindStatus)
+    {
+        $this->set("QuotaAlertBindStatus", $quotaAlertBindStatus);
+    }
+
+    /**
      * DeniedModels: 禁止访问的模型列表。当 ModelAccessMode=blacklist 时生效。
      *
      * @return string[]|null

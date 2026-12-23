@@ -20,6 +20,8 @@ use UCloud\Core\Client;
 use UCloud\Core\Exception\UCloudException;
 use UCloud\UAIModelverse\Apis\BatchCreateUMInferAPIKeyRequest;
 use UCloud\UAIModelverse\Apis\BatchCreateUMInferAPIKeyResponse;
+use UCloud\UAIModelverse\Apis\BatchUpdateUMInferAPIKeyRequest;
+use UCloud\UAIModelverse\Apis\BatchUpdateUMInferAPIKeyResponse;
 use UCloud\UAIModelverse\Apis\CreateUMInferAPIKeyRequest;
 use UCloud\UAIModelverse\Apis\CreateUMInferAPIKeyResponse;
 use UCloud\UAIModelverse\Apis\DeleteUMInferAPIKeyRequest;
@@ -104,6 +106,8 @@ class UAIModelverseClient extends Client
      *     "QuotaAlertPhone" => (string) 渠道含 sms/phone 时必填
      *     "QuotaAlertEmailVerificationToken" => (string) 启用 email 渠道时必填，需先调验证码接口获取，服务端校验并一次性消费
      *     "QuotaAlertPhoneVerificationToken" => (string) 启用 sms/phone 渠道时必填，同上
+     *     "QuotaAlertEmails" => (string) 统一告警邮箱列表，最多 3 个;string[]
+     *     "PerKeyQuotas" => (string) 逐 key 覆盖配置。若提供，len(PerKeyQuotas) 必须等于 Count，否则 400,PerKeyQuotaConfig[]
      * ]
      *
      * Outputs:
@@ -126,6 +130,54 @@ class UAIModelverseClient extends Client
     {
         $resp = $this->invoke($request);
         return new BatchCreateUMInferAPIKeyResponse($resp->toArray(), $resp->getRequestId());
+    }
+
+    /**
+     * BatchUpdateUMInferAPIKey - 批量更新apikey
+     *
+     * See also: https://docs.ucloud.cn/api/uai-modelverse-api/batch_update_um_infer_api_key
+     *
+     * Arguments:
+     *
+     * $args = [
+     *     "Region" => (string) 地域。 参见 [地域和可用区列表](https://docs.ucloud.cn/api/summary/regionlist)
+     *     "Zone" => (string) 可用区。参见 [可用区列表](https://docs.ucloud.cn/api/summary/regionlist)
+     *     "ProjectId" => (string) 项目ID。不填写为默认项目，子帐号必须填写。 请参考[GetProjectList接口](https://docs.ucloud.cn/api/summary/get_project_list)
+     *     "KeyIds" => (array<string>) keyid列表
+     *     "ModelverseDisabled" => (integer) 是否modelverse可用 0: 启用 1: 禁用
+     *     "SandBoxDisabled" => (integer) 是否沙盒可用 0: 启用 1: 禁用
+     *     "DailyLimitAmount" => (string) 日限额，单位随用户所在渠道。126渠道单位为美元
+     *     "MonthlyLimitAmount" => (string) 月限额，单位随用户所在渠道。126渠道单位为美元
+     *     "GrantAllModels" => (boolean) 全部模型访问开关，开启不受 GrantedModels 参数控制，关闭只能访问 GrantedModels 中添加模型
+     *     "GrantedModels" => (string) 授权模型，内容为数组格式。当 GrantAllModels 为false时 当前key只可访问数组中模型。例：["deepseek-ai/DeepSeek-V3.2-Think"]
+     *     "IPWhitelist" => (string) ip白名单，换行分割的多组ip。支持IPv4和网段,输入后回车生效,最多100个, 示例: ﻿ 192.168.1.1 192.168.1.10-192.168.1.100 192.168.1.10/24
+     *     "InferenceLogEnabled" => (integer) 是否开启推理日志
+     *     "QuotaAlertEmails" => (string) 统一告警邮箱列表，最多 3 个;string[]
+     *     "PerKeyQuotas" => (string) 逐 key 覆盖配置。若提供，len(PerKeyQuotas) 必须等于 Count，否则 400,PerKeyQuotaConfig[]
+     * ]
+     *
+     * Outputs:
+     *
+     * $outputs = [
+     *     "Data" => (object) 最终返回结果[
+     *         "SuccessCount" => (integer) 成功个数
+     *         "FailedCount" => (integer) 失败个数
+     *         "Results" => (array<object>) 每个key的更新结果[
+     *             [
+     *                 "KeyId" => (string) KeyId
+     *                 "Success" => (boolean) 结果true成功，false失败
+     *             ]
+     *         ]
+     *     ]
+     * ]
+     *
+     * @return BatchUpdateUMInferAPIKeyResponse
+     * @throws UCloudException
+     */
+    public function batchUpdateUMInferAPIKey(BatchUpdateUMInferAPIKeyRequest $request = null)
+    {
+        $resp = $this->invoke($request);
+        return new BatchUpdateUMInferAPIKeyResponse($resp->toArray(), $resp->getRequestId());
     }
 
     /**
@@ -157,6 +209,9 @@ class UAIModelverseClient extends Client
      *     "Data" => (object) apikey[
      *         "IPWhitelist" => (string) ip白名单，换行分割的多组ip。支持IPv4和网段,输入后回车生效,最多100个, 示例: ﻿ 192.168.1.1 192.168.1.10-192.168.1.100 192.168.1.10/24
      *         "InferenceLogEnabled" => (integer) 是否开启推理日志
+     *         "QuotaAlertEmail" => (string) 绑定的告警邮箱
+     *         "QuotaAlertEmailStatus" => (array<string>) 绑定的告警邮箱逐邮箱确认状态，格式 [email:status,...]（无引号，逗号分隔，非严格 JSON），status ∈ {pending, confirmed}。空字符串 = 未配置告警邮箱。邮箱统一小写存储
+     *         "QuotaAlertBindStatus" => (string) 服务端算好的绑定三态none; confirmed; partial; pending;
      *         "DeniedModels" => (array<string>) 禁止访问的模型列表。当 ModelAccessMode=blacklist 时生效。
      *         "ModelAccessMode" => (string) 模型访问策略。可选值：whitelist（白名单模式，默认）或 blacklist（黑名单模式）。
      *         "KeyId" => (string) 资源ID
@@ -1113,6 +1168,9 @@ class UAIModelverseClient extends Client
      *         [
      *             "IPWhitelist" => (string) ip白名单，换行分割的多组ip。支持IPv4和网段,输入后回车生效,最多100个, 示例: ﻿ 192.168.1.1 192.168.1.10-192.168.1.100 192.168.1.10/24
      *             "InferenceLogEnabled" => (integer) 是否开启推理日志
+     *             "QuotaAlertEmail" => (string) 绑定的告警邮箱
+     *             "QuotaAlertEmailStatus" => (array<string>) 绑定的告警邮箱逐邮箱确认状态，格式 [email:status,...]（无引号，逗号分隔，非严格 JSON），status ∈ {pending, confirmed}。空字符串 = 未配置告警邮箱。邮箱统一小写存储
+     *             "QuotaAlertBindStatus" => (string) 服务端算好的绑定三态none; confirmed; partial; pending;
      *             "DeniedModels" => (array<string>) 禁止访问的模型列表。当 ModelAccessMode=blacklist 时生效。
      *             "ModelAccessMode" => (string) 模型访问策略。可选值：whitelist（白名单模式，默认）或 blacklist（黑名单模式）。
      *             "KeyId" => (string) 资源ID
