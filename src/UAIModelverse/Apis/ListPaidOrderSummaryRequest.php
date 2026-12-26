@@ -70,7 +70,7 @@ class ListPaidOrderSummaryRequest extends Request
     }
 
     /**
-     * ResourceIds: 资源ID数组（多选，可选）
+     * ResourceIds: Key Id数组（多选，可选）
      *
      * @return string[]|null
      */
@@ -80,7 +80,7 @@ class ListPaidOrderSummaryRequest extends Request
     }
 
     /**
-     * ResourceIds: 资源ID数组（多选，可选）
+     * ResourceIds: Key Id数组（多选，可选）
      *
      * @param string[] $resourceIds
      */

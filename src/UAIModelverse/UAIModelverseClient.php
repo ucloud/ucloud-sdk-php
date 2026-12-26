@@ -781,7 +781,7 @@ class UAIModelverseClient extends Client
      * $args = [
      *     "StartTime" => (integer) 查询开始时间（Unix 时间戳，秒级），必填
      *     "EndTime" => (integer) 查询结束时间（Unix 时间戳，秒级），必填；必须大于 StartTime
-     *     "ResourceIds" => (array<string>) 资源ID数组（多选，可选）
+     *     "ResourceIds" => (array<string>) Key Id数组（多选，可选）
      *     "ModelIds" => (array<string>) 模型ID数组（多选，可选)
      *     "PricingUnits" => (array<integer>) 计费单位数组（多选，可选）
      *     "OrderTypes" => (array<integer>) 订单类型数组（多选，可选）
