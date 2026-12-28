@@ -201,6 +201,13 @@ class UAIModelverseClient extends Client
      *     "ExpireTime" => (integer) API Key 过期时间，Unix 时间戳，单位为秒。传 -1 表示永不过期。
      *     "ModelAccessMode" => (string) 模型访问策略：whitelist 表示白名单模式，blacklist 表示黑名单模式。
      *     "DeniedModels" => (string) API Key 禁止访问的模型列表。内容为数组格式。
+     *     "QuotaAlertEmails" => (string) 统一告警邮箱列表，最多 3 个;string[]
+     *     "QuotaAlertChannels" => (string) []string；告警渠道：email / sms / phone（去重、转小写）。任一阈值 >0 时必填
+     *     "DailyQuotaAlertThreshold" => (integer) 日告警阈值
+     *     "IPBlacklist" => (string) ip黑名单，换行分割的多组ip。支持IPv4和网段,输入后回车生效,最多100个, 示例: ﻿ 192.168.1.1 192.168.1.10-192.168.1.100 192.168.1.10/24
+     *     "MonthlyQuotaAlertThreshold" => (integer) 月告警阈值
+     *     "TotalLimitAmount" => (string) 总限额，单位随用户所在渠道。126渠道单位为美元
+     *     "TotalQuotaAlertThreshold" => (string) 总配额告警阈值 0~100
      * ]
      *
      * Outputs:

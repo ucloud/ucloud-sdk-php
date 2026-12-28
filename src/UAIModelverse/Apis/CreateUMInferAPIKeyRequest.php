@@ -288,4 +288,144 @@ class CreateUMInferAPIKeyRequest extends Request
     {
         $this->set("DeniedModels", $deniedModels);
     }
+
+    /**
+     * QuotaAlertEmails: 统一告警邮箱列表，最多 3 个;string[]
+     *
+     * @return string|null
+     */
+    public function getQuotaAlertEmails()
+    {
+        return $this->get("QuotaAlertEmails");
+    }
+
+    /**
+     * QuotaAlertEmails: 统一告警邮箱列表，最多 3 个;string[]
+     *
+     * @param string $quotaAlertEmails
+     */
+    public function setQuotaAlertEmails($quotaAlertEmails)
+    {
+        $this->set("QuotaAlertEmails", $quotaAlertEmails);
+    }
+
+    /**
+     * QuotaAlertChannels: []string；告警渠道：email / sms / phone（去重、转小写）。任一阈值 >0 时必填
+     *
+     * @return string|null
+     */
+    public function getQuotaAlertChannels()
+    {
+        return $this->get("QuotaAlertChannels");
+    }
+
+    /**
+     * QuotaAlertChannels: []string；告警渠道：email / sms / phone（去重、转小写）。任一阈值 >0 时必填
+     *
+     * @param string $quotaAlertChannels
+     */
+    public function setQuotaAlertChannels($quotaAlertChannels)
+    {
+        $this->set("QuotaAlertChannels", $quotaAlertChannels);
+    }
+
+    /**
+     * DailyQuotaAlertThreshold: 日告警阈值
+     *
+     * @return integer|null
+     */
+    public function getDailyQuotaAlertThreshold()
+    {
+        return $this->get("DailyQuotaAlertThreshold");
+    }
+
+    /**
+     * DailyQuotaAlertThreshold: 日告警阈值
+     *
+     * @param int $dailyQuotaAlertThreshold
+     */
+    public function setDailyQuotaAlertThreshold($dailyQuotaAlertThreshold)
+    {
+        $this->set("DailyQuotaAlertThreshold", $dailyQuotaAlertThreshold);
+    }
+
+    /**
+     * IPBlacklist: ip黑名单，换行分割的多组ip。支持IPv4和网段,输入后回车生效,最多100个, 示例: ﻿ 192.168.1.1 192.168.1.10-192.168.1.100 192.168.1.10/24
+     *
+     * @return string|null
+     */
+    public function getIPBlacklist()
+    {
+        return $this->get("IPBlacklist");
+    }
+
+    /**
+     * IPBlacklist: ip黑名单，换行分割的多组ip。支持IPv4和网段,输入后回车生效,最多100个, 示例: ﻿ 192.168.1.1 192.168.1.10-192.168.1.100 192.168.1.10/24
+     *
+     * @param string $ipBlacklist
+     */
+    public function setIPBlacklist($ipBlacklist)
+    {
+        $this->set("IPBlacklist", $ipBlacklist);
+    }
+
+    /**
+     * MonthlyQuotaAlertThreshold: 月告警阈值
+     *
+     * @return integer|null
+     */
+    public function getMonthlyQuotaAlertThreshold()
+    {
+        return $this->get("MonthlyQuotaAlertThreshold");
+    }
+
+    /**
+     * MonthlyQuotaAlertThreshold: 月告警阈值
+     *
+     * @param int $monthlyQuotaAlertThreshold
+     */
+    public function setMonthlyQuotaAlertThreshold($monthlyQuotaAlertThreshold)
+    {
+        $this->set("MonthlyQuotaAlertThreshold", $monthlyQuotaAlertThreshold);
+    }
+
+    /**
+     * TotalLimitAmount: 总限额，单位随用户所在渠道。126渠道单位为美元
+     *
+     * @return string|null
+     */
+    public function getTotalLimitAmount()
+    {
+        return $this->get("TotalLimitAmount");
+    }
+
+    /**
+     * TotalLimitAmount: 总限额，单位随用户所在渠道。126渠道单位为美元
+     *
+     * @param string $totalLimitAmount
+     */
+    public function setTotalLimitAmount($totalLimitAmount)
+    {
+        $this->set("TotalLimitAmount", $totalLimitAmount);
+    }
+
+    /**
+     * TotalQuotaAlertThreshold: 总配额告警阈值 0~100
+     *
+     * @return string|null
+     */
+    public function getTotalQuotaAlertThreshold()
+    {
+        return $this->get("TotalQuotaAlertThreshold");
+    }
+
+    /**
+     * TotalQuotaAlertThreshold: 总配额告警阈值 0~100
+     *
+     * @param string $totalQuotaAlertThreshold
+     */
+    public function setTotalQuotaAlertThreshold($totalQuotaAlertThreshold)
+    {
+        $this->set("TotalQuotaAlertThreshold", $totalQuotaAlertThreshold);
+    }
 }
